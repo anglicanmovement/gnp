@@ -1,0 +1,31 @@
+"use client";
+
+import { motion, type HTMLMotionProps } from "framer-motion";
+import type { ReactNode } from "react";
+
+type FadeInProps = HTMLMotionProps<"div"> & {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+  once?: boolean;
+};
+
+export function FadeIn({
+  children,
+  delay = 0,
+  y = 16,
+  once = true,
+  ...rest
+}: FadeInProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, margin: "-10% 0px -10% 0px" }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+}

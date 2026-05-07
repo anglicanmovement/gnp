@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   GNP design tokens
+   Source: .claude/skills/good-neighbour-project-design-system/SKILL.md
+   --------------------------------------------------------------------------- */
+
+@theme {
+  /* Colour — Primary (Terracotta) */
+  --color-primary: #E8622A;
+  --color-primary-dark: #9E3D14;
+  --color-primary-subtle: #FAE9E0;
+
+  /* Colour — Secondary (Garden Green) */
+  --color-secondary: #3A7D44;
+  --color-secondary-dark: #1E4A24;
+  --color-secondary-subtle: #EAF3DE;
+
+  /* Colour — Accent (Sunflower, never as text) */
+  --color-accent: #F5B942;
+  --color-accent-dark: #7A5000;
+  --color-accent-subtle: #FEF3D8;
+
+  /* Colour — Informational (Sky Blue) */
+  --color-info: #4A7FA5;
+  --color-info-dark: #1D3E56;
+  --color-info-subtle: #E4EEF5;
+
+  /* Colour — Semantic */
+  --color-success: #3A7D44;
+  --color-success-subtle: #EAF3DE;
+  --color-warning: #F5B942;
+  --color-warning-subtle: #FEF3D8;
+  --color-error: #A32D2D;
+  --color-error-subtle: #FEF3F3;
+
+  /* Colour — Neutrals */
+  --color-ink: #2B2520;
+  --color-stone: #7A7470;
+  --color-smoke: #C8C3BB;
+  --color-surface: #F0EDE6;
+  --color-white: #FFFFFF;
+
+  /* Type — families wired to next/font CSS variables */
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Type — scale */
+  --text-display: 48px;
+  --text-h1: 32px;
+  --text-h2: 22px;
+  --text-h3: 18px;
+  --text-h4: 16px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 12px;
+  --text-label: 11px;
+
+  /* Spacing — 8px base, 4px micro */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* Radius — never above 12px on cards */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-content: 1200px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display & H1 always use the serif */
+h1,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Visible focus ring — required by accessibility checklist */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  border-radius: var(--radius-sm);
+}
+
+/* Honour reduced-motion preferences for all Framer Motion + CSS transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
